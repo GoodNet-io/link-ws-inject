@@ -85,8 +85,8 @@ public:
 
 private:
     struct Session {
-        gn_conn_id_t carrier_id = GN_INVALID_ID;
-        gn_conn_id_t kernel_id  = GN_INVALID_ID;
+        gn_conn_id_t carrier_id       = GN_INVALID_ID;
+        gn_conn_id_t kernel_id        = GN_INVALID_ID;
         std::string  peer_uri;
     };
 

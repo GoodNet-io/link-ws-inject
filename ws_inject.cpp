@@ -237,8 +237,8 @@ void WsInjectLink::on_carrier_accept(gn_conn_id_t carrier_id,
     if (!carrier_) return;
 
     auto session = std::make_shared<Session>();
-    session->carrier_id = carrier_id;
-    session->peer_uri   = peer_uri.empty()
+    session->carrier_id       = carrier_id;
+    session->peer_uri         = peer_uri.empty()
         ? std::string{"ws-inject://anonymous"}
         : make_peer_uri(peer_uri);
 
@@ -292,8 +292,8 @@ void WsInjectLink::dispatch_inject(const std::shared_ptr<Session>& session,
 
     const std::uint8_t* payload = bytes.data();
     std::size_t         size    = bytes.size();
-    std::uint32_t       msg_id  = cfg.default_msg_id;
 
+    std::uint32_t msg_id = cfg.default_msg_id;
     if (cfg.encode_msg_id == "stream") {
         if (size < 4) {
             if (api_->emit_counter)
@@ -325,6 +325,7 @@ gn_result_t WsInjectLink::send(gn_conn_id_t conn,
     auto session = session_by_kernel(conn);
     if (!session) return GN_ERR_NOT_FOUND;
     if (!carrier_) return GN_ERR_INVALID_STATE;
+
     const gn_result_t rc = carrier_->send(session->carrier_id, bytes);
     if (rc == GN_OK) {
         bytes_out_.fetch_add(bytes.size(), std::memory_order_relaxed);
