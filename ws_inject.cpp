@@ -21,6 +21,7 @@
 #include "ws_inject.hpp"
 
 #include <sdk/convenience.h>
+#include <sdk/cpp/inject.hpp>
 #include <sdk/cpp/uri.hpp>
 
 #include <algorithm>
@@ -308,13 +309,12 @@ void WsInjectLink::dispatch_inject(const std::shared_ptr<Session>& session,
         size    -= 4;
     }
 
-    const gn_result_t rc = api_->inject(
-        api_->host_ctx,
-        GN_INJECT_LAYER_MESSAGE,
+    const gn_result_t rc = gn::sdk::inject_message(
+        api_,
         session->kernel_id,
-        cfg.target_ns.c_str(),
+        cfg.target_ns,
         msg_id,
-        payload, size);
+        std::span<const std::uint8_t>(payload, size));
 
     if (rc != GN_OK && api_->emit_counter)
         api_->emit_counter(api_->host_ctx, "ws_inject.inject.error");
