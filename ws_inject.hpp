@@ -64,6 +64,13 @@ public:
     [[nodiscard]] gn_result_t disconnect(gn_conn_id_t conn);
 
     void set_host_api(const host_api_t* api) noexcept;
+
+    /// Config-key prefixes this plugin is admitted to read. Declaring
+    /// nothing is not "no restriction" — `link_reads_config_of` returns
+    /// nullptr and the kernel then denies every key, so the six
+    /// `ws_inject.*` reads in `set_host_api` all fail silently.
+    static const char* const* plugin_reads_config() noexcept;
+
     void shutdown();
 
     void set_config(const Config& cfg) noexcept;

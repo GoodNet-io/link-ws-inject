@@ -141,6 +141,12 @@ void WsInjectLink::set_host_api(const host_api_t* api) noexcept {
     set_config(cfg);
 }
 
+const char* const* WsInjectLink::plugin_reads_config() noexcept {
+    /// Must cover every key read in `set_host_api` above.
+    static constexpr const char* kPrefixes[] = {"ws_inject.", nullptr};
+    return kPrefixes;
+}
+
 void WsInjectLink::set_config(const Config& cfg) noexcept {
     std::lock_guard lk(cfg_mu_);
     cfg_ = cfg;
